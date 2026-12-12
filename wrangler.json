@@ -1,0 +1,13 @@
+{
+  "name": "eaglercraft",
+  "compatibility_date": "2026-12-08",
+  "observability": {
+    "enabled": true
+  },
+  "build": {
+    "command": "rm -rf dist && mkdir -p dist && cp -r *.html *.css *.js assets clients misc mobile packs quickguide skins worlds dist/"
+  },
+  "assets": {
+    "directory": "./dist"
+  }
+}

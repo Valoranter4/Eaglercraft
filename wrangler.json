@@ -5,7 +5,7 @@
     "enabled": true
   },
   "build": {
-    "command": "rm -rf dist && mkdir -p dist && cp -r *.html *.css *.js assets clients misc mobile packs quickguide skins worlds dist/"
+    "command": "rm -rf dist && mkdir -p dist && cp -r *.html *.css *.js assets clients misc mobile packs quickguide skins worlds dist/ && find dist -type f -name '*.html' -size +24M | while read f; do split -b 20M \"$f\" \"$f.part\"; n=$(ls \"$f\".part* | wc -l); rm \"$f\"; printf '<!DOCTYPE html><html><body style=\"margin:0;background:#111;color:#fff;font-family:sans-serif;display:flex;height:100vh;align-items:center;justify-content:center\">Loading client...<script>(async()=>{const b=[];for(let i=0;i<%d;i++){const s=String.fromCharCode(97+Math.floor(i/26))+String.fromCharCode(97+(i%%26));const r=await fetch(location.pathname.split(\"/\").pop()+\".part\"+s);b.push(await r.text());}document.open();document.write(b.join(\"\"));document.close();})();</script></body></html>' \"$n\" > \"$f\"; done && find dist -type f -size +24M -delete"
   },
   "assets": {
     "directory": "./dist"
